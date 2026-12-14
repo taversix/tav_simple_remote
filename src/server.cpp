@@ -21,9 +21,9 @@ int main(int argc, char **argv) {
     // 速度话题发布
     ros::Publisher velocity_pub = nh.advertise<geometry_msgs::Twist>("/cmd_vel", 1);
     // 按钮话题发布
-    ros::Publisher button_pub = pnh.advertise<std_msgs::Int32>("~button", 8);
+    ros::Publisher button_pub = pnh.advertise<std_msgs::Int32>("button", 8);
     // 文本话题发布
-    ros::Publisher text_pub = pnh.advertise<std_msgs::String>("~text", 8);
+    ros::Publisher text_pub = pnh.advertise<std_msgs::String>("text", 8);
 
     // 创建 HTTP 服务端对象
     httplib::Server server;

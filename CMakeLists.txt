@@ -10,6 +10,7 @@ project(tav_simple_remote)
 find_package(catkin REQUIRED COMPONENTS
   geometry_msgs
   roscpp
+  std_msgs
   tav_lib
 )
 
