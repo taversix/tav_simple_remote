@@ -66,4 +66,4 @@ source ~/catkin_ws/devel/setup.bash
 ```bash
 rosrun tav_simple_remote simple_remote
 ```
-6. 确保客户端与服务端在同一个局域网下，查看本机 IP 地址，客户端连接服务端
+5. 确保客户端与服务端在同一个局域网下，查看本机 IP 地址，使用安卓客户端连接服务器，默认端口 `8081`
