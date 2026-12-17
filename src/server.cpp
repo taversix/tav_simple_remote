@@ -2,6 +2,7 @@
 #include <iostream>     // required by std::cout std::endl
 #include <cmath>        // required by std::sqrt
 #include <string>       // required by std::string
+#include <thread>
 #include <ros/ros.h>
 #include <geometry_msgs/Twist.h>
 #include <std_msgs/Int32.h>
@@ -176,8 +177,21 @@ int main(int argc, char **argv) {
         
     });
 
-    //# 开始监听
-    server.listen("0.0.0.0", PORT);
+    //# 启动服务端
+    //## 创建 HTTP 监听线程
+    std::thread http_thread([&](){
+        server.listen("0.0.0.0", PORT);
+        ros::shutdown();
+    });
+    //## 等待 HTTP 服务启动
+    server.wait_until_ready();
+    
+    //# 主线程处理 ROS 回调
+    ros::spin();
+    
+    //# ROS 退出，停止 HTTP 服务
+    server.stop();
+    http_thread.join();
 
     return 0;
 }
